@@ -205,7 +205,7 @@ func (g *Gateway) handleToolsCall(w http.ResponseWriter, r *http.Request, body [
 		return
 	}
 
-	backendReq, err := http.NewRequestWithContext(r.Context(), "http.MethodPost", backendURL, bytes.NewReader(body))
+	backendReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, backendURL, bytes.NewReader(body))
 	if err != nil {
 		g.writeError(w, id, -32603, "Request creation failed")
 		return
@@ -281,7 +281,7 @@ func (g *Gateway) initBackend(ctx context.Context, backendURL string) (string, e
 		},
 	})
 
-	req, err := http.NewRequestWithContext(ctx, "http.MethodPost", backendURL, bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, backendURL, bytes.NewReader(body))
 	if err != nil {
 		return "", err
 	}
